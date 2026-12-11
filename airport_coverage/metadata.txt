@@ -1,6 +1,6 @@
 [general]
-name=机场覆盖区规划
-version=0.2.0
+name=Airport Coverage Planner
+version=0.2.1
 qgisMinimumVersion=3.22
 qgisMaximumVersion=4.99
 description=Airport (DJI Dock) coverage zone planning: 5 km coverage circles, online basemaps, China admin boundaries, line/area measurement, journal-style figure export.
@@ -19,7 +19,7 @@ experimental=False
 deprecated=False
 tracker=https://github.com/liyu253178/qgis-airport-coverage/issues
 repository=https://github.com/liyu253178/qgis-airport-coverage
-tags=机场,覆盖区,大疆机场,DJI Dock,无人机,测量,5km,行政区划,省市县,制图输出,期刊图
+tags=airport, coverage, dji dock, uav, drone, siting, measurement, basemap, china, administrative boundaries, cartography, figure export
 homepage=https://github.com/liyu253178/qgis-airport-coverage
 hasProcessingProvider=no
-changelog=0.2.0 新增「制图输出」：一键导出期刊风格成果图（区位插图/比例尺/图例/分区统计表/经纬网，PDF/PNG/SVG/TIFF），并修复制图输出的 3 处崩溃（对话框打开即崩、单栏式经纬网枚举改名、图例超长被裁）与 5 处排版优化；0.1.6 内置中国省市县行政区划（按需加载）；0.1.5 补充插件介绍；0.1.4 天地图 key 设置
+changelog=0.2.1 修复 QGIS 官方安全扫描拦截的 14 处 try/except/pass（Bandit B110），改为记录日志后继续，功能不变；0.2.0 新增「制图输出」：一键导出期刊风格成果图（区位插图/比例尺/图例/分区统计表/经纬网，PDF/PNG/SVG/TIFF），并修复制图输出的 3 处崩溃（对话框打开即崩、单栏式经纬网枚举改名、图例超长被裁）与 5 处排版优化；0.1.6 内置中国省市县行政区划（按需加载）；0.1.5 补充插件介绍；0.1.4 天地图 key 设置

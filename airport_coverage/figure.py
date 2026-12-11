@@ -187,8 +187,8 @@ class FigureJob:
         for lyr in self._temp:
             try:
                 self.project.removeMapLayer(lyr.id())
-            except Exception:
-                pass
+            except Exception as exc:
+                C.log("移除临时图层失败: {}".format(exc))
         self._temp = []
         if self.fig is not None:
             self.fig.close()
@@ -209,8 +209,8 @@ class FigureJob:
                 new.setLabeling(src.labeling().clone())
             new.setLabelsEnabled(src.labelsEnabled())
             new.setOpacity(src.opacity())
-        except Exception:
-            pass
+        except Exception as exc:
+            C.log("克隆图层样式失败: {}".format(exc))
         return self._register(new)
 
     def _clone_basemap(self, src):

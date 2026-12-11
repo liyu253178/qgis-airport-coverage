@@ -5,7 +5,7 @@
 功能：三种在线图源 / 5 km 覆盖圆（可复制、可拖动）/ 线测量 / 面积测量。
 """
 
-from qgis.core import QgsApplication, QgsProject
+from qgis.core import QgsApplication, QgsMessageLog, QgsProject
 from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import QAction, QActionGroup
 
@@ -89,15 +89,15 @@ class AirportCoveragePlugin:
     def unload(self):
         try:
             QgsProject.instance().crsChanged.disconnect(self._on_project_crs_changed)
-        except Exception:
-            pass
+        except Exception as exc:
+            QgsMessageLog.logMessage("断开 CRS 信号失败: {}".format(exc), "机场覆盖区规划")
 
         for tool in self.tools.values():
             try:
                 self.canvas.unsetMapTool(tool)
                 tool.deactivate()
-            except Exception:
-                pass
+            except Exception as exc:
+                QgsMessageLog.logMessage("卸载地图工具失败: {}".format(exc), "机场覆盖区规划")
         self.tools.clear()
 
         for act in self.actions:
@@ -241,8 +241,8 @@ class AirportCoveragePlugin:
             if not ext.isEmpty():
                 self.canvas.setExtent(ext.buffered(ext.width() * 0.05))
                 self.canvas.refresh()
-        except Exception:
-            pass
+        except Exception as exc:
+            QgsMessageLog.logMessage("缩放到行政区范围失败: {}".format(exc), "机场覆盖区规划")
         self._message("已加载：{}（{} 个要素）".format(layer.name(), layer.featureCount()) if is_new
                       else "已显示：{}".format(layer.name()))
 

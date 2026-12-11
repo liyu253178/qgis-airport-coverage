@@ -276,7 +276,7 @@ def log(msg: str) -> None:
         from qgis.core import QgsMessageLog
         QgsMessageLog.logMessage(str(msg), "机场覆盖区规划·出图")
     except Exception:
-        pass
+        print("[sci-map] QgsMessageLog unavailable", flush=True)
 
 
 def enum(owner, scope: str, name: str):
@@ -300,8 +300,8 @@ def _item_size(item, default_w=30.0, default_h=15.0):
         r = item.rect()
         if r.width() > 0 and r.height() > 0:
             return r.width(), r.height()
-    except Exception:
-        pass
+    except Exception as exc:
+        log("读取控件尺寸失败，使用默认值: {}".format(exc))
     return default_w, default_h
 
 
@@ -360,8 +360,8 @@ def shutdown_qgis(qgs, owned: bool = True) -> None:
         return
     try:
         qgs.exitQgis()
-    except Exception:
-        pass
+    except Exception as exc:
+        log("exitQgis 失败（已忽略，成果已写出）: {}".format(exc))
 
 
 def probe_environment() -> dict:
@@ -750,8 +750,8 @@ class SciFigure:
         try:
             if self.layout is not None:
                 self.project.layoutManager().removeLayout(self.layout)
-        except Exception:
-            pass
+        except Exception as exc:
+            log("移除临时布局失败: {}".format(exc))
         self.layout = None
 
     # -- 经纬网
@@ -839,8 +839,8 @@ class SciFigure:
         _place(pic, x, y, w, h)
         try:
             pic.setLinkedMap(self.map_item)     # 随地图旋转
-        except Exception:
-            pass
+        except Exception as exc:
+            log("指北针关联地图失败: {}".format(exc))
         return pic
 
     def add_scalebar(self, corner: str = "bl", segments: int = 2, size_pt: float = 6.5,
@@ -902,8 +902,8 @@ class SciFigure:
             try:
                 if layer.name() != label:
                     layer.setName(label)
-            except Exception:
-                pass
+            except Exception as exc:
+                log("图例图层改名失败: {}".format(exc))
             node = root.addLayer(layer)
             node.setCustomProperty("legend/title-label", label)
         sample = "".join(l for _, l in entries) + (title or "")
@@ -928,8 +928,8 @@ class SciFigure:
         leg.updateLegend()
         try:
             leg.adjustBoxSize()
-        except Exception:
-            pass
+        except Exception as exc:
+            log("图例自适应尺寸失败: {}".format(exc))
         if position == "right":
             leg.attemptMove(QgsLayoutPoint(self.dim["col_x"], self.dim["map_y"], _mm()))
         else:
@@ -1099,8 +1099,8 @@ class SciFigure:
                 s.exportMetadata = False
                 try:
                     s.textRenderFormat = enum(Qgis, "TextRenderFormat", "AlwaysText")  # 保留可编辑文字
-                except Exception:
-                    pass
+                except Exception as exc:
+                    log("PDF 文字渲染格式设置失败，使用默认: {}".format(exc))
                 res = ex.exportToPdf(path, s)
             elif fmt == "svg":
                 s = QgsLayoutExporter.SvgExportSettings()
@@ -1108,8 +1108,8 @@ class SciFigure:
                 s.forceVectorOutput = True
                 try:
                     s.textRenderFormat = enum(Qgis, "TextRenderFormat", "AlwaysText")
-                except Exception:
-                    pass
+                except Exception as exc:
+                    log("SVG 文字渲染格式设置失败，使用默认: {}".format(exc))
                 res = ex.exportToSvg(path, s)
             elif fmt in ("png", "tif", "tiff", "jpg"):
                 s = QgsLayoutExporter.ImageExportSettings()
